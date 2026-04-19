@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Adam Elhamaoui — Finance & Supply Chain | BBA Student at Al Akhawayn University" />
+  <title>Adam Elhamaoui · Finance & Supply Chain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --text-primary: #1a1a18;
+      --text-secondary: #5a5a56;
+      --text-tertiary: #9a9a94;
+      --bg-primary: #fafaf8;
+      --bg-secondary: #f2f2ee;
+      --border: #e2e2dc;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text-primary: #f0f0ec;
+        --text-secondary: #a8a8a2;
+        --text-tertiary: #686862;
+        --bg-primary: #141412;
+        --bg-secondary: #1e1e1c;
+        --border: #2e2e2a;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-primary);
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px;
+      height: 60px;
+    }
+
+    .nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-cta {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border: 0.5px solid var(--border);
+      border-radius: 3px;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--bg-secondary); }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 96px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 64px;
+      align-items: end;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4.5vw, 50px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero-title em { font-style: italic; color: var(--text-secondary); }
+
+    .hero-bio {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+
+    .btn-primary { background: var(--text-primary); color: var(--bg-primary); }
+    .btn-primary:hover { opacity: 0.8; }
+    .btn-secondary { background: transparent; color: var(--text-primary); border: 0.5px solid var(--border); }
+    .btn-secondary:hover { background: var(--bg-secondary); }
+
+    .hero-aside { display: flex; flex-direction: column; gap: 28px; padding-bottom: 4px; }
+
+    .stat { border-left: 0.5px solid var(--border); padding-left: 20px; }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+
+    section { border-bottom: 0.5px solid var(--border); padding: 72px 0; }
+
+    .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
+
+    .section-tag {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .section-rule { flex: 1; height: 0.5px; background: var(--border); }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0 40px;
+      padding: 32px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .exp-item:first-child { padding-top: 0; }
+
+    .exp-date { font-size: 12px; color: var(--text-tertiary); margin-bottom: 5px; }
+    .exp-location { font-size: 12px; color: var(--text-tertiary); }
+
+    .exp-type {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      border: 0.5px solid var(--border);
+      border-radius: 2px;
+      padding: 3px 8px;
+      margin-top: 10px;
+    }
+
+    .exp-role { font-size: 16px; font-weight: 500; margin-bottom: 3px; letter-spacing: -0.01em; }
+    .exp-company { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; }
+
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .exp-bullets li {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--text-tertiary);
+      font-size: 11px;
+      top: 2px;
+    }
+
+    .edu-card {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0 40px;
+    }
+
+    .edu-degree { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+    .edu-school { font-size: 14px; color: var(--text-secondary); margin-bottom: 5px; }
+    .edu-gpa { font-size: 13px; color: var(--text-tertiary); margin-bottom: 16px; }
+
+    .edu-courses { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+    .edu-courses strong { font-weight: 500; color: var(--text-primary); }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+    .skill-group-title {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 16px;
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      font-size: 12px;
+      background: var(--bg-secondary);
+      border: 0.5px solid var(--border);
+      border-radius: 3px;
+      padding: 6px 13px;
+      color: var(--text-secondary);
+    }
+
+    .activity-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0 40px;
+      padding: 28px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .activity-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .activity-item:first-child { padding-top: 0; }
+
+    .activity-role { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+    .activity-org { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+    .activity-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+
+    .contact-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .contact-heading em { font-style: italic; color: var(--text-secondary); }
+
+    .contact-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 32px; }
+
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 0.5px solid var(--border);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: color 0.2s;
+    }
+
+    .contact-link:first-child { border-top: 0.5px solid var(--border); }
+    .contact-link:hover .link-arrow { transform: translate(3px, -3px); }
+
+    .link-label { font-size: 12px; color: var(--text-tertiary); margin-bottom: 2px; }
+    .link-value { font-size: 13px; }
+    .link-arrow { font-size: 14px; color: var(--text-tertiary); transition: transform 0.2s; }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--text-tertiary); }
+    .footer-copy { font-size: 12px; color: var(--text-tertiary); }
+
+    .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 56px 20px 48px; gap: 40px; }
+      .hero-aside { flex-direction: row; gap: 28px; }
+      .container { padding: 0 20px; }
+      section { padding: 52px 0; }
+      .exp-item, .edu-card, .activity-item { grid-template-columns: 1fr; gap: 6px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      footer { flex-direction: column; gap: 6px; text-align: center; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-name">Adam Elhamaoui</a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:elhamaouiadam1@gmail.com" class="nav-cta">Get in touch</a>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <p class="hero-eyebrow">Finance · Supply Chain · Strategy</p>
+      <h1 class="hero-title">
+        Turning data into<br>
+        <em>decisions</em> that move<br>
+        business forward.
+      </h1>
+      <p class="hero-bio">
+        BBA Senior at Al Akhawayn University with a double concentration in Finance and Logistics & Supply Chain Management. I combine analytical rigor with hands-on operational experience to solve real business problems.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:elhamaouiadam1@gmail.com" class="btn btn-primary">Get in touch</a>
+        <a href="https://linkedin.com/in/adam-elhamaoui" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="hero-aside">
+      <div class="stat">
+        <div class="stat-value">3.30</div>
+        <div class="stat-label">GPA / 4.00</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">2×</div>
+        <div class="stat-label">Concentration</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Experience</span>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div>
+          <div class="exp-date">Aug 2025</div>
+          <div class="exp-location">Casablanca, Morocco</div>
+          <span class="exp-type">Internship</span>
+        </div>
+        <div>
+          <div class="exp-role">Warehouse Operations Assistant</div>
+          <div class="exp-company">Alpack S.A.R.L</div>
+          <ul class="exp-bullets">
+            <li>Gained hands-on experience with Sage 100 Commercial, processing 30–50 inventory and order transactions weekly related to stock movement and goods tracking.</li>
+            <li>Monitored and verified 65+ customer payment records, improving financial data accuracy and reducing discrepancies by approximately 10%.</li>
+            <li>Independently managed warehouse operations — organizing 20+ SKUs, preparing 20–30 orders per day, and coordinating 5–8 incoming deliveries weekly.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div>
+          <div class="exp-date">Jan 2026</div>
+          <div class="exp-location">Virtual</div>
+          <span class="exp-type">Simulation</span>
+        </div>
+        <div>
+          <div class="exp-role">Personal Banking Job Simulation</div>
+          <div class="exp-company">Citi · via Forage</div>
+          <ul class="exp-bullets">
+            <li>Conducted customer feedback analysis and market research to support launch planning for a personal branded credit card.</li>
+            <li>Transformed raw customer and financial data into clear, digestible formats to enable effective insight sharing across stakeholders.</li>
+            <li>Developed customer base and pricing insights, evaluating charges and value propositions to inform business decisions.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Education</span>
+        <div class="section-rule"></div>
+      </div>
+      <div class="edu-card fade-in">
+        <div>
+          <div class="exp-date">2022 – 2026</div>
+          <div class="exp-location">Ifrane, Morocco</div>
+        </div>
+        <div>
+          <div class="edu-degree">Bachelor of Business Administration</div>
+          <div class="edu-school">Al Akhawayn University · Senior</div>
+          <div class="edu-gpa">GPA: 3.30 / 4.00 · Double Concentration</div>
+          <div class="edu-courses">
+            <strong>Finance & Logistics / Supply Chain Management</strong><br>
+            Corporate Finance · International Finance · Quantitative Business Methods · Micro & Macroeconomics · Quality Management · Logistics & Supply Chain Management
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Skills & Languages</span>
+        <div class="section-rule"></div>
+      </div>
+      <div class="skills-grid fade-in">
+        <div>
+          <div class="skill-group-title">Technical</div>
+          <div class="skill-tags">
+            <span class="tag">Microsoft Excel</span>
+            <span class="tag">PowerPoint</span>
+            <span class="tag">Sage 100</span>
+            <span class="tag">Financial Analysis</span>
+            <span class="tag">Financial Ratios</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">Domain</div>
+          <div class="skill-tags">
+            <span class="tag">Corporate Finance</span>
+            <span class="tag">Supply Chain</span>
+            <span class="tag">Inventory Management</span>
+            <span class="tag">Market Research</span>
+            <span class="tag">Data Analysis</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">Languages</div>
+          <div class="skill-tags">
+            <span class="tag">Arabic — Native</span>
+            <span class="tag">English — Fluent</span>
+            <span class="tag">French — Advanced</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Leadership & Activities</span>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="activity-item fade-in">
+        <div>
+          <div class="exp-date">Nov 2025</div>
+        </div>
+        <div>
+          <div class="activity-role">Volunteer — Humanitarian & Logistics Support</div>
+          <div class="activity-org">Rotaract Club · Al Akhawayn University</div>
+          <div class="activity-desc">Assisted with loading, transportation, and distribution of firewood to schools in the Atlas Mountains affected by harsh winter conditions. Supported on-site logistics operations ensuring timely and efficient delivery under challenging environmental conditions.</div>
+        </div>
+      </div>
+
+      <div class="activity-item fade-in">
+        <div>
+          <div class="exp-date">Apr 2025</div>
+        </div>
+        <div>
+          <div class="activity-role">Volunteer Translator & Event Organizer</div>
+          <div class="activity-org">Al Akhawayn Short Film Festival · 7th Edition</div>
+          <div class="activity-desc">Provided simultaneous and written Arabic ↔ English translation during film screenings, workshops, and Q&A sessions. Collaborated with international film professionals, strengthening communication, adaptability, and real-time problem-solving in live-event settings.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom: none;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Contact</span>
+        <div class="section-rule"></div>
+      </div>
+      <div class="contact-grid fade-in">
+        <div>
+          <h2 class="contact-heading">Let's work<br><em>together.</em></h2>
+          <p class="contact-sub">Open to internships, graduate opportunities, and collaborations in finance, strategy, or supply chain. Based in Morocco — available globally.</p>
+          <a href="mailto:elhamaouiadam1@gmail.com" class="btn btn-primary">Send an email</a>
+        </div>
+        <div>
+          <a href="mailto:elhamaouiadam1@gmail.com" class="contact-link">
+            <div>
+              <div class="link-label">Email</div>
+              <div class="link-value">elhamaouiadam1@gmail.com</div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+          <a href="https://linkedin.com/in/adam-elhamaoui" target="_blank" rel="noopener" class="contact-link">
+            <div>
+              <div class="link-label">LinkedIn</div>
+              <div class="link-value">linkedin.com/in/adam-elhamaoui</div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+          <a href="tel:+212661970986" class="contact-link">
+            <div>
+              <div class="link-label">Phone</div>
+              <div class="link-value">+212 661 970 986</div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+          <div class="contact-link" style="cursor: default;">
+            <div>
+              <div class="link-label">Location</div>
+              <div class="link-value">Casablanca, Morocco</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-name">Adam Elhamaoui</span>
+    <span class="footer-copy">© 2026 · Built with HTML & deployed on Vercel</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
